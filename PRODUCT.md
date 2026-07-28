@@ -80,6 +80,7 @@ Solo se incorpora un proveedor cuando existe un caso real. Ahora: Supabase. Desp
 7. La arquitectura crece solo ante necesidades reales.
 8. Cada fase debe cerrar antes de iniciar la siguiente.
 9. El sistema no debe costar más que el problema: si un proyecto exige más garantías, se paga el plan del proveedor o un monitor dedicado.
+10. La escala no se resuelve lanzando todo a la vez: si el volumen crece, se usa concurrencia limitada y resultados parciales.
 
 ## 8. Fases
 
@@ -130,6 +131,17 @@ Solo si el uso lo demuestra necesario:
 - notificaciones dedicadas por email, Slack o Telegram;
 - administración multi-tenant avanzada con invitaciones, roles y auditoría.
 
+### Fase 5 — Escala y ejecución asíncrona (condicional)
+
+Solo si el volumen lo exige:
+
+- ejecutar checks como trabajos independientes;
+- limitar concurrencia para no saturar GitHub Actions, Supabase ni proveedores externos;
+- guardar estado por trabajo: pendiente, en curso, correcto, fallido o expirado;
+- permitir resultados parciales: un check lento o caído no bloquea la vista de los demás;
+- hacer reintentos por servicio, no de toda la tanda;
+- separar el resumen de una ejecución global de los resultados individuales.
+
 Esta fase puede no llegar a abrirse. No es un objetivo del producto.
 
 ## 9. Fuera del alcance
@@ -137,4 +149,5 @@ Esta fase puede no llegar a abrirse. No es un objetivo del producto.
 - Alertas por canal dedicado en el corte actual.
 - Latencia como métrica de estado e histórico fino de incidencias.
 - Página pública, publicación open source y gestión avanzada de usuarios.
+- Colas, workers distribuidos y ejecución masiva asíncrona en el corte actual.
 - Detección en tiempo real: cubierta por la escalada a Supabase Pro o monitor dedicado.

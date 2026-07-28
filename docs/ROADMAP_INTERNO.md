@@ -95,4 +95,5 @@ Bloqueadas hasta cerrar la Fase 1.
 - Fase 2: configuracion declarativa y checks propios.
 - Fase 3: SSL, dominios y proveedores, solo con caso real.
 - Fase 4: historico, incidentes y notificaciones dedicadas, condicional.
+- Fase 5: ejecucion asincrona y escala, condicional. Se abrira solo si el volumen justifica colas, workers o concurrencia limitada.
 - Fase futura de administracion multi-tenant avanzada: miembros, invitaciones, roles desde UI, auditoria minima y posible admin global. Requiere aprobacion explicita y revision RLS.

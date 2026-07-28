@@ -29,6 +29,7 @@ El usuario actual es unico, pero opera con dos cuentas de Supabase: `albertlilit
 - Multi-tenant aprobado: `watchdog_workspaces` separa cuentas/tenants; `owner`/`editor` gestionan servicios y `runner` lee servicios y escribe semaforos.
 - Vista admin practica aprobada para el corte actual: tu usuario debe ser `owner` de todos los workspaces; no existe superadmin global.
 - Fase futura documentada: administracion multi-tenant avanzada, historico, incidentes y notificaciones dedicadas por email/Slack/Telegram, solo con aprobacion explicita.
+- Fase futura documentada: ejecucion asincrona con concurrencia limitada para escenarios de cientos o miles de checks, solo con aprobacion explicita.
 - GitHub Actions y `curl` para checks programados. Codex como plataforma.
 
 ## Fase activa
@@ -82,6 +83,7 @@ Realizada el 2026-07-28:
 - URL de `lorente-san-fiscal` corregida de `svrdrxks...` a `svrdxrks...`;
 - ejecucion manual del workflow `30402325149`: 3 servicios activos, `llm-router` OK, `lorente-san-fiscal` OK, `roxiefox84-blip` OK, resultado final success;
 - dead-man's switch confirmado en ejecuciones manuales: job `Dead-man's switch` finalizo en success;
+- modelo futuro de ejecucion asincrona documentado en `PRODUCT.md`, `ARCHITECTURE.md` y `docs/ROADMAP_INTERNO.md`; no implementado en el corte actual;
 - auditoria npm sin vulnerabilidades conocidas;
 - busqueda local sin secretos reales detectados;
 - `git diff` y `git status` revisados.

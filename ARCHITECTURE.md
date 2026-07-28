@@ -83,6 +83,10 @@ Cada check recibe:
 - timeout y reintentos;
 - regla de éxito (respuesta esperada, no solo código HTTP).
 
+El runner actual ejecuta los servicios de forma secuencial. Esto es deliberado para el volumen inicial: es más fácil de auditar, reduce ruido y evita introducir colas antes de necesitarlas.
+
+Si el volumen crece, no se debe lanzar una ráfaga sin control. La evolución correcta es una ejecución asíncrona con concurrencia limitada.
+
 ### Resultado normalizado
 
 ```text
@@ -138,6 +142,47 @@ La tabla puede ser escrita por `owner`, `editor` y `runner` del workspace del se
 - La app interna escribe el resultado de una prueba manual usando el usuario humano autenticado.
 
 No es un histórico. El histórico y la gestión formal de incidentes quedan para una fase futura.
+
+### Ejecución asíncrona futura
+
+Esta sección documenta la dirección para un escenario de cientos o miles de checks. No pertenece al corte actual.
+
+Modelo previsto:
+
+```text
+watchdog_runs
+    │
+    ├── started_at
+    ├── finished_at
+    ├── status        # running | success | failed | partial | expired
+    └── summary
+
+watchdog_check_jobs
+    │
+    ├── run_id
+    ├── service_id
+    ├── status        # queued | running | green | red | expired
+    ├── attempt_count
+    ├── started_at
+    ├── finished_at
+    └── message
+```
+
+Reglas:
+
+- cada servicio genera un trabajo independiente dentro de una ejecución;
+- la app debe poder mostrar resultados parciales mientras otros checks siguen pendientes;
+- los timeouts y reintentos se aplican por servicio;
+- un check lento, bloqueado o caído no bloquea la escritura del resto;
+- la concurrencia debe ser acotada, por ejemplo lotes de 10-25 checks, no 1000 peticiones simultáneas;
+- el semáforo de `watchdog_service_status` sigue siendo el último estado visible, derivado del último job terminado de cada servicio;
+- una ejecución global puede terminar como `partial` si algunos servicios fallan y otros pasan.
+
+Opciones técnicas futuras:
+
+- GitHub Actions con matriz y `strategy.fail-fast: false` para una escala moderada;
+- runner propio con workers y cola cuando el volumen o la frecuencia superen GitHub Actions;
+- Supabase Queues, Vercel Queues u otra cola gestionada solo si hay un caso real.
 
 ## 3. Stack aprobado
 
@@ -208,6 +253,7 @@ No se decide todavía:
 - si se mantiene un fallback `services.yml`;
 - administracion global de usuarios, invitaciones y roles desde la interfaz;
 - historico de resultados, incidentes y notificaciones dedicadas.
+- modelo de colas, workers y concurrencia para ejecuciones masivas.
 
 ## 7. Drift
 
@@ -221,4 +267,5 @@ Existe drift si:
 - la latencia se usa como criterio de estado;
 - aparece canal de alertas dedicado sin haber abierto su fase;
 - la app interna empieza a actuar como histórico;
+- se lanzan checks masivos sin limite explicito de concurrencia;
 - el mismo dato de configuración vive en más de un documento.
