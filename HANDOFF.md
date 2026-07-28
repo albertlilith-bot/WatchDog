@@ -4,7 +4,7 @@
 
 Documentacion y proyecto alineados con la direccion actual: Infra Watchdog sigue siendo un vigia diario para Supabase, pero ya no es una pagina HTML suelta. El corte actual abre la Fase 2B: app interna Next.js con settings multi-tenant, test manual y semaforos.
 
-La carpeta contiene una app Next.js local, el workflow de GitHub Actions, SQL de healthcheck para proyectos monitorizados y SQL de control plane multi-tenant. Los SQL de healthcheck ya estaban ejecutados en los tres proyectos Supabase iniciales. La DB de control ya fue creada por el usuario, pero debe volver a ejecutar `sql/create-watchdog-control-plane.sql` porque ahora incluye `watchdog_service_status` y politicas asociadas.
+La carpeta contiene una app Next.js local, el workflow de GitHub Actions, SQL de healthcheck para proyectos monitorizados y SQL de control plane multi-tenant. Los SQL de healthcheck ya estan ejecutados en los tres proyectos Supabase iniciales. La DB de control esta creada y actualizada con `watchdog_service_status`.
 
 El repositorio remoto `https://github.com/albertlilith-bot/WatchDog.git` ya contiene la app y el workflow en `main`.
 
@@ -52,16 +52,8 @@ Incluido en el repo:
 
 Pendiente:
 
-1. Volver a ejecutar `sql/create-watchdog-control-plane.sql` en el SQL Editor del proyecto Supabase de control.
-2. Confirmar que existen los workspaces `albertlilith` y `roxiefox`.
-3. Añadir el UUID del usuario `runner` como miembro `runner` en cada workspace.
-4. Añadir o revisar los tres proyectos iniciales dentro del workspace correspondiente.
-5. Probar el boton `Test` en la app interna y confirmar que aparece semaforo verde/rojo.
-6. Añadir GitHub Secrets de control con el usuario `runner` (nombres en `README.md`).
-7. Añadir el secret `HEALTHCHECKS_PING_URL` con la Ping URL del check `infra watchdog`.
-8. Ejecutar el workflow manualmente.
-9. Confirmar una ejecucion programada y la recepcion del ping de vida.
-10. Actualizar este documento con resultados reales.
+1. Confirmar la primera ejecucion programada diaria.
+2. Confirmar visualmente en la app interna que los semaforos quedaron en verde tras el workflow.
 
 ## Roadmap interno
 
@@ -87,6 +79,8 @@ Realizada el 2026-07-28:
 - SQL de control plane re-ejecutado por el usuario;
 - usuario `runner` añadido como miembro `runner` en los workspaces 1 y 2;
 - ejecucion manual del workflow `30401812440`: encontro 3 servicios activos, `llm-router` OK, `roxiefox84-blip` OK, `lorente-san-fiscal` fallo por DNS (`Could not resolve host: svrdrxksdvvtclkzwtvx.supabase.co`);
+- URL de `lorente-san-fiscal` corregida de `svrdrxks...` a `svrdxrks...`;
+- ejecucion manual del workflow `30402325149`: 3 servicios activos, `llm-router` OK, `lorente-san-fiscal` OK, `roxiefox84-blip` OK, resultado final success;
 - dead-man's switch confirmado en ejecuciones manuales: job `Dead-man's switch` finalizo en success;
 - auditoria npm sin vulnerabilidades conocidas;
 - busqueda local sin secretos reales detectados;
@@ -94,7 +88,6 @@ Realizada el 2026-07-28:
 
 ## Riesgos abiertos
 
-- `lorente-san-fiscal` no resuelve DNS desde GitHub Actions. Hay que revisar si la URL del proyecto Supabase es correcta, si el proyecto existe/sigue activo o si conviene desactivar temporalmente ese servicio.
 - `next dev` arranca, pero en este Mac aparece `EMFILE: too many open files, watch`; `npm start` funciona correctamente tras `npm run build`.
 - El cron de GitHub puede ejecutarse con retraso (irrelevante en frecuencia diaria).
 - GitHub desactiva workflows programados tras 60 dias sin actividad del repo; lo cubre el dead-man's switch una vez activo.
