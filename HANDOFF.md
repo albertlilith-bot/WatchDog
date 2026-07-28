@@ -83,16 +83,18 @@ Realizada el 2026-07-28:
 - app servida con `npm start` y respuesta HTTP 200 en `http://127.0.0.1:3000`;
 - repositorio remoto creado y actualizado en `main`;
 - workflow `.github/workflows/supabase-watchdog.yml` confirmado en GitHub;
+- GitHub Secrets configurados por el usuario;
+- SQL de control plane re-ejecutado por el usuario;
+- usuario `runner` añadido como miembro `runner` en los workspaces 1 y 2;
+- ejecucion manual del workflow `30401812440`: encontro 3 servicios activos, `llm-router` OK, `roxiefox84-blip` OK, `lorente-san-fiscal` fallo por DNS (`Could not resolve host: svrdrxksdvvtclkzwtvx.supabase.co`);
+- dead-man's switch confirmado en ejecuciones manuales: job `Dead-man's switch` finalizo en success;
 - auditoria npm sin vulnerabilidades conocidas;
 - busqueda local sin secretos reales detectados;
 - `git diff` y `git status` revisados.
 
 ## Riesgos abiertos
 
-- Secrets no configurados en GitHub.
-- Check `infra watchdog` de healthchecks.io creado; falta confirmar que `HEALTHCHECKS_PING_URL` existe como GitHub Secret.
-- DB de control creada, pero falta re-ejecutar SQL para incorporar semaforos.
-- Usuarios Auth de Albert y `runner` creados; falta probar el flujo completo app -> DB -> runner.
+- `lorente-san-fiscal` no resuelve DNS desde GitHub Actions. Hay que revisar si la URL del proyecto Supabase es correcta, si el proyecto existe/sigue activo o si conviene desactivar temporalmente ese servicio.
 - `next dev` arranca, pero en este Mac aparece `EMFILE: too many open files, watch`; `npm start` funciona correctamente tras `npm run build`.
 - El cron de GitHub puede ejecutarse con retraso (irrelevante en frecuencia diaria).
 - GitHub desactiva workflows programados tras 60 dias sin actividad del repo; lo cubre el dead-man's switch una vez activo.
