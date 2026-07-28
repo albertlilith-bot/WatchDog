@@ -6,6 +6,8 @@ Documentacion y proyecto alineados con la direccion actual: Infra Watchdog sigue
 
 La carpeta contiene una app Next.js local, el workflow de GitHub Actions, SQL de healthcheck para proyectos monitorizados y SQL de control plane multi-tenant. Los SQL de healthcheck ya estaban ejecutados en los tres proyectos Supabase iniciales. La DB de control ya fue creada por el usuario, pero debe volver a ejecutar `sql/create-watchdog-control-plane.sql` porque ahora incluye `watchdog_service_status` y politicas asociadas.
 
+El repositorio remoto `https://github.com/albertlilith-bot/WatchDog.git` ya contiene la app y el workflow en `main`.
+
 El usuario actual es unico, pero opera con dos cuentas de Supabase: `albertlilith` y `Roxiefox`. La app es multi-tenant: esas cuentas se modelan como workspaces, no como usuarios separados.
 
 ## Plataforma
@@ -79,6 +81,8 @@ Realizada el 2026-07-28:
 - app Next.js validada con `npm run typecheck`;
 - app Next.js validada con `npm run build`;
 - app servida con `npm start` y respuesta HTTP 200 en `http://127.0.0.1:3000`;
+- repositorio remoto creado y actualizado en `main`;
+- workflow `.github/workflows/supabase-watchdog.yml` confirmado en GitHub;
 - auditoria npm sin vulnerabilidades conocidas;
 - busqueda local sin secretos reales detectados;
 - `git diff` y `git status` revisados.
